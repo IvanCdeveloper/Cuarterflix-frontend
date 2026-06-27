@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dark --default, dark --prefersdark;
+  root: ":root";
+  logs: true;
+}
+
+[data-theme="dark"] {
+  --color-base-100: #050505;
+}
+
+
+@font-face {
+  font-family: 'ZTNature';
+  src: url('/fonts/ZTNature-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ZTNature';
+  src: url('/fonts/ZTNature-Black.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ZTNature';
+  src: url('/fonts/ZTNature-Thin.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+body{
+  font-family: 'ZTNature';
+
+
+}
+
+
