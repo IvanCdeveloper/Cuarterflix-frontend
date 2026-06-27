@@ -1,0 +1,17 @@
+
+
+
+@for (media of medias; track media.id) {
+<div class="card bg-base-100 group image-full w-96 shadow-sm">
+  <figure>
+    <img class="group-hover:brightness-30 brightness-100 transition-all duration-250"
+      [src]="media.imageUrl"
+      [alt]="media.title" />
+  </figure>
+  <div class="card-body opacity-0 group-hover:opacity-100 transition-opacity-100 duration-250" >
+    <h2 class="card-title justify-center">{{media.title}}</h2>
+    <p>{{media.resume}}</p>
+  </div>
+</div>
+}
+

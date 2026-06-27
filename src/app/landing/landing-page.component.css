@@ -1,0 +1,13 @@
+img {
+    -webkit-mask-image:
+    linear-gradient(to right, transparent, transparent 3%, black 30%, black 80%, transparent 97%, transparent),
+    linear-gradient(to top, transparent, transparent 3%, black 30%, black 80%, transparent 97%, transparent);
+
+    mask-image:
+    linear-gradient(to right, transparent, transparent 3%, black 30%, black 80%, transparent 97%, transparent),
+    linear-gradient(to top, transparent, transparent 3%, black 30%, black 80%, transparent 97%, transparent);
+
+
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}

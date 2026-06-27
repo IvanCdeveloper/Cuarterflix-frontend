@@ -1,0 +1,184 @@
+
+<style>
+
+  .active{
+    color: #4e41bd;
+    fill:#4e41bd;
+    transition: cubic-bezier(0.075, 0.82, 0.165, 1);
+  }
+
+  a:hover {
+    color: #4e41bd;
+    transition: all 200ms;
+
+
+
+
+  }
+  a:hover::before, .active::before{
+    /* 2. Crea el pseudo-elemento */
+    content: "";
+    /* 3. Posición absoluta para cubrir todo el contenedor padre */
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 100%;
+    scale: 140%;
+
+    /* 4. Añade la imagen de fondo */
+    background-image: url(/posters/Cuarterflix\ sombra.webp);
+    background-size: contain; /* Ajusta la imagen para cubrir el área */
+    background-repeat: no-repeat;
+    background-position: center; /* Centra la imagen */
+    /* 5. Asegura que la imagen esté detrás del contenido */
+    z-index: 10;
+    /* Opcional: añade opacidad o un filtro */
+    opacity: 2;
+}
+
+
+
+  svg:hover,  .hover{
+    fill: #4e41bd;
+
+    transition: all 200ms;
+
+  }
+
+
+  a{
+    position: relative;
+    color: white;
+    transition: all 200ms;
+
+  }
+  svg{
+    fill: white;
+    transition: all 200ms;
+    cursor: pointer;
+
+  }
+
+
+
+  @keyframes opensearch {
+    0%{
+      transform: translateX(0px);
+
+    }
+    100%{
+      transform: translateX(-200px);
+
+    }
+
+  }
+
+  .openmodal{
+
+    animation: aparicion 300ms ease 0s both;
+    display: block;
+
+
+  }
+
+
+
+
+  @keyframes aparicion {
+    0%{
+      display: none;
+    }
+    1%{
+      display: inline;
+      width: 10px;
+    }
+    100%{
+      width: 300px;
+    }
+
+  }
+
+
+  nav{
+
+    animation: enhanceScroll linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 300px;
+  }
+
+  @keyframes enhanceScroll {
+    0%{
+      background-color: transparent;
+    }
+
+    100%{
+      background-color: rgba(0, 0, 0, 0.815);
+      backdrop-filter: blur(20px)
+    }
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+<nav class="bg-transparent text-white py-3 px-[4%]  text-xl sticky top-0 z-50">
+
+  <ul class="flex flex-row justify-between content-center">
+    <li class="logo hidden sm:block px-4">
+      <img src="/svg/Logo.svg" width="30px" height="30px" class="cursor-pointer" alt="">
+    </li>
+    <ul class="flex flex-row content-center gap-[30px] justify-between hover:fill-[#4e41bd]">
+      <div  class="flex flex-row">
+        <svg class="lupa" (mousedown)="clicklupa()" [class.hover]="lupaclick()"  width="26" height="26" viewBox="0 0 40 40" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M28.3987 26.0407C30.4523 23.4733 31.6803 20.2168 31.6803 16.6735C31.6803 8.38545 24.9615 1.66666 16.6735 1.66666C8.38544 1.66666 1.66666 8.38545 1.66666 16.6735C1.66666 24.9615 8.38544 31.6803 16.6735 31.6803C20.2168 31.6803 23.4733 30.4523 26.0407 28.3987L35.4868 37.845C36.138 38.4962 37.1938 38.4962 37.845 37.845C38.4962 37.1938 38.4962 36.138 37.845 35.4868L28.3987 26.0407ZM16.6735 28.3622C10.218 28.3622 4.98477 23.129 4.98477 16.6735C4.98477 10.218 10.218 4.98478 16.6735 4.98478C23.129 4.98478 28.3622 10.218 28.3622 16.6735C28.3622 23.129 23.129 28.3622 16.6735 28.3622Z" />
+        </svg>
+         <input
+            type="text"
+            class="search-input hidden inputSearch absolute translate-x-8 bg-[#050505] z-50"
+            [class.openmodal]="lupaclick()" (blur)="lupaclick.set(false)"
+            placeholder="Buscar..."
+            #searchInput>
+      </div>
+      <a class=" hidden sm:block" routerLink="/" routerLinkActive="active">
+        Home
+      </a>
+      <a routerLink="/movies" routerLinkActive="active">
+        Movies
+      </a>
+      <a routerLink="/series" routerLinkActive="active">
+        Series
+      </a>
+    </ul>
+    <li class="px-4">
+      <div class="rounded-full bg-white w-[30px] h-[30px] cursor-pointer" ></div>
+    </li>
+
+  </ul>
+
+</nav>
+
+
+
+
+
+
+
+
+
+
